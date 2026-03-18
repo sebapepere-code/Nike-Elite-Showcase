@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import nikeShoxImg from "@assets/image_1773874121970.png";
-import nikeLogoImg from "@assets/002-nike-logos-swoosh-white-removebg-preview_1773874260749.png";
+import nikeShoxImg from "@assets/download_1773876466362.png";
 
 interface HeroProps {
   loading: boolean;
@@ -17,7 +16,6 @@ interface Ember {
   opacity: number;
   maxOpacity: number;
   hue: number;
-  life: number;
 }
 
 export function Hero({ loading }: HeroProps) {
@@ -43,12 +41,11 @@ export function Hero({ loading }: HeroProps) {
       x: Math.random() * canvas.width,
       y: startFull ? Math.random() * canvas.height : canvas.height + 10,
       vx: (Math.random() - 0.5) * 0.6,
-      vy: -(0.8 + Math.random() * 1.6),
+      vy: -(0.7 + Math.random() * 1.6),
       size: 0.5 + Math.random() * 2.2,
       opacity: 0,
-      maxOpacity: 0.25 + Math.random() * 0.45,
+      maxOpacity: 0.22 + Math.random() * 0.42,
       hue: Math.random() * 22,
-      life: 0,
     });
 
     for (let i = 0; i < NUM_EMBERS; i++) {
@@ -59,27 +56,18 @@ export function Hero({ loading }: HeroProps) {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       for (let i = 0; i < embers.length; i++) {
         const e = embers[i];
         e.x += e.vx;
         e.y += e.vy;
-        e.vx += (Math.random() - 0.5) * 0.08;
-        e.life += 1;
-
+        e.vx += (Math.random() - 0.5) * 0.07;
         const progress = 1 - e.y / canvas.height;
-
         if (progress < 0.15) {
-          e.opacity = Math.min(e.maxOpacity, e.opacity + 0.015);
-        } else if (progress > 0.72) {
+          e.opacity = Math.min(e.maxOpacity, e.opacity + 0.014);
+        } else if (progress > 0.7) {
           e.opacity = Math.max(0, e.opacity - 0.018);
         }
-
-        if (e.y < -10) {
-          embers[i] = createEmber();
-          continue;
-        }
-
+        if (e.y < -10) { embers[i] = createEmber(); continue; }
         ctx.save();
         ctx.globalAlpha = e.opacity;
         ctx.beginPath();
@@ -90,10 +78,8 @@ export function Hero({ loading }: HeroProps) {
         ctx.fill();
         ctx.restore();
       }
-
       animId = requestAnimationFrame(animate);
     };
-
     animate();
 
     return () => {
@@ -113,49 +99,61 @@ export function Hero({ loading }: HeroProps) {
       id="men"
       className="relative w-full h-screen flex items-center overflow-hidden pt-20"
     >
-      {/* Background Giant Swoosh — low opacity, using official PNG */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <img
-          src={nikeLogoImg}
-          alt=""
-          className="absolute w-[150vw] max-w-none mix-blend-screen"
-          style={{ opacity: 0.045, transform: "rotate(-8deg) translateY(10%)" }}
-        />
-      </div>
+      {/* ── Deep red gradient blobs — no logo silhouette ── */}
 
-      {/* Deep red ambient glow — right side (shoe area) */}
+      {/* Top-right main glow */}
       <div
-        className="absolute top-1/2 right-[10%] -translate-y-1/2 rounded-full blur-[120px] pointer-events-none"
+        className="absolute pointer-events-none rounded-full blur-[130px]"
         style={{
-          width: "55vw",
-          height: "55vw",
-          maxWidth: "680px",
-          maxHeight: "680px",
-          background: "radial-gradient(circle, rgba(180,0,0,0.22) 0%, transparent 70%)",
+          width: "60vw", height: "60vw",
+          maxWidth: "720px", maxHeight: "720px",
+          top: "-10%", right: "-5%",
+          background: "radial-gradient(circle, rgba(185,0,0,0.28) 0%, transparent 68%)",
         }}
       />
-      {/* Subtle left glow */}
+      {/* Center-right secondary glow */}
       <div
-        className="absolute top-1/2 left-[5%] -translate-y-1/2 rounded-full blur-[100px] pointer-events-none"
+        className="absolute pointer-events-none rounded-full blur-[110px]"
         style={{
-          width: "30vw",
-          height: "30vw",
-          maxWidth: "320px",
-          maxHeight: "320px",
-          background: "radial-gradient(circle, rgba(140,0,0,0.12) 0%, transparent 70%)",
+          width: "45vw", height: "45vw",
+          maxWidth: "560px", maxHeight: "560px",
+          top: "30%", right: "5%",
+          background: "radial-gradient(circle, rgba(155,0,0,0.20) 0%, transparent 65%)",
+        }}
+      />
+      {/* Bottom-left accent glow */}
+      <div
+        className="absolute pointer-events-none rounded-full blur-[100px]"
+        style={{
+          width: "35vw", height: "35vw",
+          maxWidth: "400px", maxHeight: "400px",
+          bottom: "5%", left: "2%",
+          background: "radial-gradient(circle, rgba(120,0,0,0.14) 0%, transparent 70%)",
+        }}
+      />
+      {/* Center subtle haze */}
+      <div
+        className="absolute pointer-events-none rounded-full blur-[160px]"
+        style={{
+          width: "50vw", height: "50vw",
+          maxWidth: "600px", maxHeight: "600px",
+          top: "20%", left: "25%",
+          background: "radial-gradient(circle, rgba(100,0,0,0.10) 0%, transparent 70%)",
         }}
       />
 
-      {/* Ember particles canvas */}
+      {/* Ember particles */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 pointer-events-none"
         style={{ zIndex: 5 }}
       />
 
-      <div className="container relative mx-auto px-6 h-full flex flex-col lg:flex-row items-center justify-between" style={{ zIndex: 10 }}>
-
-        {/* Left — Typography */}
+      <div
+        className="container relative mx-auto px-6 h-full flex flex-col lg:flex-row items-center justify-between"
+        style={{ zIndex: 10 }}
+      >
+        {/* ── Left — Typography ── */}
         <div className="w-full lg:w-1/2 flex flex-col items-start z-20 mt-16 lg:mt-0">
           <div className="overflow-hidden">
             <motion.h1
@@ -201,29 +199,33 @@ export function Hero({ loading }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Right — Shoe Image */}
+        {/* ── Right — Shoe with diagonal entry + tilt + float ── */}
         <div className="w-full lg:w-1/2 h-full flex justify-center items-center relative mt-10 lg:mt-0">
+          {/* Entrance: diagonal from top-right */}
           <motion.div
-            initial={{ y: -300, opacity: 0 }}
-            animate={!loading ? { y: 0, opacity: 1 } : { y: -300, opacity: 0 }}
-            transition={{ duration: 1.5, ease: [0.33, 1, 0.68, 1], delay: delay }}
+            initial={{ x: 120, y: -200, opacity: 0 }}
+            animate={!loading ? { x: 0, y: 0, opacity: 1 } : { x: 120, y: -200, opacity: 0 }}
+            transition={{ duration: 1.6, ease: [0.33, 1, 0.68, 1], delay: delay }}
             className="relative w-full max-w-lg"
           >
-            <motion.img
-              src={nikeShoxImg}
-              alt="Nike Shox TL"
-              animate={{ y: [-12, 12, -12] }}
-              transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
-              className="w-full h-auto object-contain select-none"
-              style={{
-                maskImage:
-                  "radial-gradient(ellipse 88% 88% at center, black 38%, transparent 78%)",
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 88% 88% at center, black 38%, transparent 78%)",
-                filter:
-                  "drop-shadow(0 0 35px rgba(190,0,0,0.55)) drop-shadow(0 0 70px rgba(190,0,0,0.25))",
-              }}
-            />
+            {/* Permanent tilt: shoe faces slightly downward at ~-14° */}
+            <div style={{ transform: "rotate(-14deg)" }}>
+              {/* Float animation: gentle suspension */}
+              <motion.div
+                animate={{ y: [-10, 10, -10] }}
+                transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
+              >
+                <img
+                  src={nikeShoxImg}
+                  alt="Nike Shox TL"
+                  className="w-full h-auto object-contain select-none"
+                  style={{
+                    filter:
+                      "drop-shadow(0 0 30px rgba(190,0,0,0.6)) drop-shadow(0 0 65px rgba(190,0,0,0.28)) drop-shadow(0 20px 40px rgba(0,0,0,0.5))",
+                  }}
+                />
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
