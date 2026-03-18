@@ -184,7 +184,7 @@ export function Immersive() {
       <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }}>
         <div className="absolute top-1/4 -left-1/4 w-[50vw] h-[50vw] bg-primary/20 rounded-full blur-[100px] animate-blob" />
         <div
-          className="absolute bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-purple-600/15 rounded-full blur-[120px] animate-blob"
+          className="absolute bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-red-900/15 rounded-full blur-[120px] animate-blob"
           style={{ animationDelay: "2s" }}
         />
       </div>

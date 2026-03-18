@@ -67,7 +67,7 @@
   --popover-foreground: 0 0% 98%;
   --popover-border: 0 0% 12%;
 
-  --primary: 16 100% 50%; /* Vibrant Nike Orange/Red */
+  --primary: 0 90% 45%; /* Deep Nike Red */
   --primary-foreground: 0 0% 100%;
 
   --secondary: 0 0% 10%;
@@ -76,7 +76,7 @@
   --muted: 0 0% 12%;
   --muted-foreground: 0 0% 60%;
 
-  --accent: 16 100% 50%;
+  --accent: 0 90% 45%;
   --accent-foreground: 0 0% 98%;
 
   --destructive: 0 84% 60%;
@@ -84,7 +84,7 @@
 
   --border: 0 0% 15%;
   --input: 0 0% 15%;
-  --ring: 16 100% 50%;
+  --ring: 0 90% 45%;
 
   --radius: 0.75rem;
 

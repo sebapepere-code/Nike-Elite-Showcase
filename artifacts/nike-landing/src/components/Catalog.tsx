@@ -35,7 +35,7 @@ const PRODUCTS: Product[] = [
     tagline: "Keep running. Fearless.",
     price: 250.00,
     colors: ["#7c3aed", "#ec4899", "#ffffff"],
-    gradient: "from-violet-900/60 to-black",
+    gradient: "from-red-900/60 to-black",
     image: imgReactInfinity,
     badge: "Best Seller",
   },

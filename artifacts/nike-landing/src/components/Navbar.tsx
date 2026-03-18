@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Search, ShoppingBag, Menu } from "lucide-react";
 import { Link } from "wouter";
+import nikeLogoImg from "@assets/002-nike-logos-swoosh-white-removebg-preview_1773874260749.png";
 
 export function Navbar() {
   const { scrollY } = useScroll();
@@ -10,7 +11,7 @@ export function Navbar() {
   const backgroundColor = useTransform(
     scrollY,
     [0, 100],
-    ["rgba(10, 10, 10, 0)", "rgba(10, 10, 10, 0.85)"]
+    ["rgba(10, 10, 10, 0)", "rgba(10, 10, 10, 0.88)"]
   );
 
   const backdropBlur = useTransform(
@@ -25,8 +26,6 @@ export function Navbar() {
     });
   }, [scrollY]);
 
-  const swooshPath = "M11.64 35.85c-1.63-1.35-2.95-3.23-3.39-5.46-.62-3.08.35-5.91 2.5-8.06 1.7-1.7 4.12-2.69 6.62-2.69 1.61 0 3.32.36 4.74 1.07.54.27.99.63 1.34.99-.27-.18-.63-.36-.99-.45-1.97-.54-4.03-.36-5.82.54-1.7 8.06-3.05 2.24-3.68 4.03-.54 1.52-.45 3.14.27 4.57.63 1.35 1.7 2.42 3.05 3.05 1.88.81 4.03.9 6.09.45 3.05-.72 5.73-2.51 7.88-4.75 3.23-3.4 5.56-7.61 6.81-12.18.36-1.43.72-2.96.9-4.48.09-.81.18-1.61.18-2.42 0-.27 0-.63-.09-.9 0-.09 0-.18-.09-.27v-.09s0 .09.09.18c.36 1.08.63 2.15.81 3.31.45 2.78.27 5.64-.45 8.33-1.08 3.94-3.14 7.52-5.91 10.57-2.33 2.51-5.2 4.48-8.33 5.64-2.33.9-4.84 1.17-7.26.72-2.42-.36-4.66-1.34-6.54-2.87z";
-
   return (
     <motion.header
       style={{ backgroundColor, backdropFilter: backdropBlur }}
@@ -37,9 +36,11 @@ export function Navbar() {
       <div className="max-w-screen-2xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 group">
-          <svg width="60" height="60" viewBox="0 0 45 45" className="fill-white group-hover:fill-primary transition-colors duration-300">
-            <path d={swooshPath} />
-          </svg>
+          <img
+            src={nikeLogoImg}
+            alt="Nike"
+            className="h-10 w-auto object-contain mix-blend-screen group-hover:opacity-80 transition-opacity duration-300"
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -50,8 +51,8 @@ export function Navbar() {
             { label: "Kids", href: "#kids" },
             { label: "Collections", href: "#kids" },
           ].map((item) => (
-            <Link 
-              key={item.label} 
+            <Link
+              key={item.label}
               href={item.href}
               className="text-sm font-semibold tracking-widest uppercase text-white/80 hover:text-white relative group"
             >

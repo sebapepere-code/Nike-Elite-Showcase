@@ -3,7 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Philosophy } from "@/components/Philosophy";
+import { VideoComponents } from "@/components/VideoComponents";
 import { Catalog } from "@/components/Catalog";
 import { Immersive } from "@/components/Immersive";
 
@@ -11,13 +11,11 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Hide preloader after 2.5 seconds as requested
     const timer = setTimeout(() => {
       setLoading(false);
-      // Ensure we start at the top
       window.scrollTo(0, 0);
     }, 2500);
-    
+
     return () => clearTimeout(timer);
   }, []);
 
@@ -28,10 +26,10 @@ export default function Home() {
       </AnimatePresence>
 
       <Navbar />
-      
+
       <main>
-        <Hero />
-        <Philosophy />
+        <Hero loading={loading} />
+        <VideoComponents />
         <Catalog />
         <Immersive />
       </main>
