@@ -1,0 +1,96 @@
+❌ Cambios a realizar
+
+1️⃣ Eliminar silueta de fondo
+Quitar completamente la silueta del logo del fondo. Visualmente recarga la escena y resta elegancia.
+
+2️⃣ Imagen principal del producto
+Reemplazar la imagen actual por la nueva imagen del champión sin fondo que se proporcionará.
+
+3️⃣ Fondo con profundidad visual
+Para evitar que el fondo quede vacío:
+• Agregar degradados rojos profundos
+• Degradados suaves y desenfocados
+• Distribuidos estratégicamente
+• Estética moderna, elegante y tecnológica
+
+4️⃣ Nueva animación de entrada del producto
+El champión debe ingresar:
+• Desde la parte superior derecha
+• Con movimiento diagonal suave
+• Más natural y estético que la caída vertical anterior
+
+5️⃣ Posición final del producto
+Al finalizar la animación:
+• Debe quedar flotando
+• Con ligera rotación
+• Inclinado en ángulo de 45° hacia abajo
+• Sensación de suspensión elegante
+
+🔧 AJUSTES — SECCIÓN 2 (VIDEO INTERACTIVO)
+🎬 Reemplazo de contenido
+
+• Sustituir el video actual por el nuevo video proporcionado.
+
+📍 Comportamiento al finalizar el video
+
+Cuando el video termina y la zapatilla queda abierta:
+
+❌ No mostrar información separada del producto
+❌ No colocar textos en bloques externos
+
+✅ Cada componente debe estar señalado directamente sobre la zapatilla mediante:
+
+• Flechas indicadoras finas
+• Etiquetas minimalistas
+• Diseño limpio y tecnológico
+
+Cada etiqueta debe incluir:
+• Nombre del componente
+• Función resumida en una línea clara
+
+🧩 Componentes y funciones (resumidos y ordenados)
+
+Exoesqueleto (TPU)
+Estabilidad y soporte lateral del pie.
+
+Malla superior (Upper)
+Transpirabilidad y ajuste flexible.
+
+Plantilla
+Comodidad básica y absorción del sudor.
+
+Placa de transición
+Distribuye el peso y evita torsiones.
+
+Columnas Shox
+Absorben impacto y devuelven energía.
+
+Suela exterior
+Tracción y resistencia al desgaste.
+🔧 AJUSTE ADICIONAL — SECCIÓN 2 (FLUIDEZ DEL VIDEO)
+🎯 Problema detectado
+
+El video actualmente se siente trabado y tosco al hacer scroll, lo que rompe la sensación premium.
+
+✅ Corrección requerida
+
+La reproducción del video debe estar perfectamente sincronizada con el scroll del usuario.
+
+Debe sentirse:
+
+• Fluida
+• Natural
+• Continua
+• Sin saltos bruscos
+• Sin tirones
+• Sin sensación de carga forzada
+
+El avance del video tiene que responder al movimiento del scroll como si ambos estuvieran conectados directamente.
+
+🎬 La experiencia debe parecer:
+
+“El usuario controla suavemente la animación con el scroll.”
+
+✨ Resultado esperado
+
+Una interacción moderna tipo presentación tecnológica de producto de marca global como Nike, donde imagen y movimiento se sienten perfectamente integrados.
