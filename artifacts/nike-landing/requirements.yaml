@@ -1,0 +1,10 @@
+packages:
+  "framer-motion": "Required for high-quality cinematic scroll animations, levitating effects, and page transitions"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+
+images: []
+
+notes:
+  - "Since no real product images are available, the sneaker visuals are built using high-quality CSS gradients, SVG silhouettes, and drop-shadows to maintain the ultra-premium aesthetic."
+  - "The app uses a purely dark theme matching Nike's premium cinematic brand campaigns."

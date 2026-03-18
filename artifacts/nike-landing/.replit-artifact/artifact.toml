@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Nike Premium Landing"
+version = "1.0.0"
+id = "artifacts/nike-landing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24105
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/nike-landing run dev"
+
+[services.env]
+PORT = "24105"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/nike-landing", "run", "build"]
+publicDir = "artifacts/nike-landing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
