@@ -204,8 +204,8 @@ export function Hero({ loading }: HeroProps) {
         {/* Right — Shoe Image */}
         <div className="w-full lg:w-1/2 h-full flex justify-center items-center relative mt-10 lg:mt-0">
           <motion.div
-            initial={{ y: -280, opacity: 0 }}
-            animate={!loading ? { y: 0, opacity: 1 } : { y: -280, opacity: 0 }}
+            initial={{ y: -300, opacity: 0 }}
+            animate={!loading ? { y: 0, opacity: 1 } : { y: -300, opacity: 0 }}
             transition={{ duration: 1.5, ease: [0.33, 1, 0.68, 1], delay: delay }}
             className="relative w-full max-w-lg"
           >
