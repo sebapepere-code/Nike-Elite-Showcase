@@ -1,52 +1,110 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-// @ts-ignore — parens in filename are valid for Vite
 import videoSrc from "@assets/0318(1)_1773876559959.mp4";
 
-const ANNOTATIONS = [
+const LINE_LEN = 36; // SVG line length in px
+
+interface Annotation {
+  name: string;
+  func: string;
+  ax: number;
+  ay: number;
+  dir: "left" | "right";
+}
+
+const ANNOTATIONS: Annotation[] = [
   {
     name: "Malla superior",
     func: "Transpirabilidad y ajuste flexible.",
     ax: 38,
     ay: 16,
-    dir: "left" as const,
+    dir: "left",
   },
   {
     name: "Exoesqueleto (TPU)",
     func: "Estabilidad y soporte lateral.",
     ax: 76,
     ay: 27,
-    dir: "right" as const,
+    dir: "right",
   },
   {
     name: "Plantilla",
     func: "Comodidad y absorción del sudor.",
     ax: 30,
     ay: 46,
-    dir: "left" as const,
+    dir: "left",
   },
   {
     name: "Placa de transición",
     func: "Distribuye peso y evita torsiones.",
     ax: 54,
     ay: 64,
-    dir: "right" as const,
+    dir: "right",
   },
   {
     name: "Columnas Shox",
     func: "Absorben impacto y devuelven energía.",
     ax: 72,
     ay: 79,
-    dir: "left" as const,
+    dir: "left",
   },
   {
     name: "Suela exterior",
     func: "Tracción y resistencia al desgaste.",
     ax: 40,
     ay: 91,
-    dir: "right" as const,
+    dir: "right",
   },
 ];
+
+function CalloutLine({
+  index,
+  dir,
+  visible,
+}: {
+  index: number;
+  dir: "left" | "right";
+  visible: boolean;
+}) {
+  const gradId = `callout-grad-${dir}-${index}`;
+  return (
+    <svg
+      width={LINE_LEN}
+      height={2}
+      viewBox={`0 0 ${LINE_LEN} 2`}
+      style={{ flexShrink: 0, overflow: "visible" }}
+    >
+      <defs>
+        <linearGradient
+          id={gradId}
+          x1={dir === "right" ? "0%" : "100%"}
+          y1="0%"
+          x2={dir === "right" ? "100%" : "0%"}
+          y2="0%"
+        >
+          <stop offset="0%" stopColor="hsl(0,90%,45%)" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="white" stopOpacity="0.15" />
+        </linearGradient>
+      </defs>
+      <motion.line
+        x1="0"
+        y1="1"
+        x2={LINE_LEN}
+        y2="1"
+        stroke={`url(#${gradId})`}
+        strokeWidth="1"
+        strokeDasharray={LINE_LEN}
+        initial={{ strokeDashoffset: LINE_LEN }}
+        animate={visible ? { strokeDashoffset: 0 } : { strokeDashoffset: LINE_LEN }}
+        transition={{
+          duration: 0.3,
+          delay: index * 0.13 + 0.14,
+          ease: "easeOut",
+        }}
+      />
+    </svg>
+  );
+}
 
 export function VideoComponents() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -58,7 +116,7 @@ export function VideoComponents() {
 
   const videoEnded = scrollProgress >= 0.95;
 
-  // Scroll listener — only updates target ref (no state, no re-renders)
+  // Scroll listener — only writes to ref, no re-renders
   useEffect(() => {
     const handleScroll = () => {
       if (!sectionRef.current) return;
@@ -72,12 +130,12 @@ export function VideoComponents() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // RAF loop — lerp currentProgress → targetProgress, scrub video silently
+  // RAF loop — lerp 0.12, scrub video silently, single state update per frame
   useEffect(() => {
     const tick = () => {
       const target = targetProgressRef.current;
       const curr = currentProgressRef.current;
-      const next = curr + (target - curr) * 0.1;
+      const next = curr + (target - curr) * 0.12;
       currentProgressRef.current = next;
 
       const video = videoRef.current;
@@ -85,9 +143,7 @@ export function VideoComponents() {
         video.currentTime = next * video.duration;
       }
 
-      // Only trigger React state update periodically to keep UI in sync without thrashing
       setScrollProgress(next);
-
       animFrameRef.current = requestAnimationFrame(tick);
     };
 
@@ -135,19 +191,17 @@ export function VideoComponents() {
             Componentes del último modelo
           </motion.h2>
 
-          {/* Video container — annotations overlay on top */}
+          {/* Video container with overflow:visible for labels outside bounds */}
           <div
             className="relative mx-auto"
-            style={{
-              width: "min(58vw, 520px)",
-              overflow: "visible",
-            }}
+            style={{ width: "min(58vw, 520px)", overflow: "visible" }}
           >
-            {/* The video itself */}
+            {/* The video */}
             <div
               className="relative rounded-xl overflow-hidden border border-red-900/20"
               style={{
-                boxShadow: "0 0 60px rgba(140,0,0,0.22), 0 0 120px rgba(140,0,0,0.08)",
+                boxShadow:
+                  "0 0 60px rgba(140,0,0,0.22), 0 0 120px rgba(140,0,0,0.08)",
               }}
             >
               <video
@@ -164,7 +218,7 @@ export function VideoComponents() {
               />
             </div>
 
-            {/* ── Overlay annotations ── */}
+            {/* ── Callout annotations overlaid on the video ── */}
             {ANNOTATIONS.map((ann, i) => (
               <motion.div
                 key={ann.name}
@@ -181,7 +235,7 @@ export function VideoComponents() {
                 transition={{ duration: 0.45, delay: i * 0.13 }}
               >
                 {ann.dir === "right" ? (
-                  <div className="flex items-center gap-0">
+                  <div className="flex items-center">
                     {/* Anchor dot */}
                     <motion.div
                       className="w-[7px] h-[7px] rounded-full bg-primary flex-shrink-0 ring-1 ring-primary/40"
@@ -189,13 +243,8 @@ export function VideoComponents() {
                       animate={videoEnded ? { scale: [0, 1.8, 1] } : { scale: 0 }}
                       transition={{ duration: 0.3, delay: i * 0.13 + 0.08 }}
                     />
-                    {/* Callout line */}
-                    <motion.div
-                      className="h-[1px] bg-gradient-to-r from-primary to-white/15 flex-shrink-0"
-                      initial={{ width: 0 }}
-                      animate={videoEnded ? { width: "2.2rem" } : { width: 0 }}
-                      transition={{ duration: 0.3, delay: i * 0.13 + 0.14, ease: "easeOut" }}
-                    />
+                    {/* SVG callout line */}
+                    <CalloutLine index={i} dir="right" visible={videoEnded} />
                     {/* Label badge */}
                     <div className="bg-black/80 backdrop-blur-md border border-white/10 px-2 py-[3px] rounded-sm flex-shrink-0">
                       <p className="font-display text-white text-[10px] tracking-[0.12em] whitespace-nowrap leading-tight">
@@ -207,9 +256,9 @@ export function VideoComponents() {
                     </div>
                   </div>
                 ) : (
-                  /* dir="left": whole group is translated left so dot is at ax% */
+                  /* dir="left" — group translated left so dot aligns with (ax%, ay%) */
                   <div
-                    className="flex items-center gap-0"
+                    className="flex items-center"
                     style={{ transform: "translateX(-100%)" }}
                   >
                     {/* Label badge */}
@@ -221,13 +270,8 @@ export function VideoComponents() {
                         {ann.func}
                       </p>
                     </div>
-                    {/* Callout line */}
-                    <motion.div
-                      className="h-[1px] bg-gradient-to-l from-primary to-white/15 flex-shrink-0"
-                      initial={{ width: 0 }}
-                      animate={videoEnded ? { width: "2.2rem" } : { width: 0 }}
-                      transition={{ duration: 0.3, delay: i * 0.13 + 0.14, ease: "easeOut" }}
-                    />
+                    {/* SVG callout line */}
+                    <CalloutLine index={i} dir="left" visible={videoEnded} />
                     {/* Anchor dot */}
                     <motion.div
                       className="w-[7px] h-[7px] rounded-full bg-primary flex-shrink-0 ring-1 ring-primary/40"
@@ -255,7 +299,7 @@ export function VideoComponents() {
             </div>
           </div>
 
-          {/* Scroll hint when not yet revealed */}
+          {/* Scroll hint */}
           {!videoEnded && (
             <motion.p
               initial={{ opacity: 0 }}
