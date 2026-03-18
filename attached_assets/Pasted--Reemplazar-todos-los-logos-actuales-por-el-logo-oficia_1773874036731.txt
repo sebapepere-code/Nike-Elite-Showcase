@@ -1,0 +1,135 @@
+• Reemplazar todos los logos actuales por el logo oficial de Nike provisto en los archivos del proyecto.
+Esto incluye:
+— Navbar
+— Pantalla de carga (pre-loader)
+— Cualquier otra instancia del logo en la web
+
+• Nuevo enfoque visual de marca:
+La landing ahora se centra específicamente en modelos de zapatillas Nike con estética negro + rojo.
+
+• Actualizar paleta de colores global:
+— Negro dominante
+— Rojo profundo como color de acento principal
+— Eliminar tonos violetas o púrpuras
+— Mantener degradados oscuros elegantes
+
+🧱 SECCIÓN 1 — HERO PRINCIPAL (MODIFICACIONES)
+🎯 Objetivo
+
+Mantener el impacto visual, pero adaptarlo al nuevo enfoque del modelo destacado.
+
+🔁 Cambios estructurales y visuales
+
+1️⃣ Silueta de fondo
+Reemplazar la silueta actual por la silueta oficial del logo Nike provista en los archivos.
+Debe verse:
+• Gigante
+• En segundo plano
+• Con baja opacidad
+• Integrada de forma elegante al fondo
+
+2️⃣ Imagen principal de producto
+Eliminar el elemento gráfico abstracto ubicado a la derecha.
+Reemplazarlo por la imagen oficial de los championes provista en los archivos del proyecto.
+
+3️⃣ Animación de entrada del producto
+Las zapatillas deben ingresar con una animación vertical:
+• Movimiento de arriba hacia abajo
+• Caída suave y elegante
+• Efecto de desaceleración natural
+
+4️⃣ Fondo y colores
+• Mantener el tono naranja general del fondo
+• Reemplazar completamente cualquier tono violeta por rojo profundo
+• Lograr una armonía visual con la nueva paleta negro + rojo
+
+5️⃣ Efectos ambientales
+Agregar partículas tipo pavesas incandescentes:
+• Movimiento de abajo hacia arriba
+• Sutiles
+• Color rojizo/anaranjado tenue
+• Sensación de energía y potencia
+
+6️⃣ Texto principal
+Reemplazar el título actual por:
+
+Nike Shox TL
+
+Debe verse:
+• Grande
+• Tipografía fuerte
+• Moderna
+• Con presencia dominante
+
+7️⃣ Comportamiento de animaciones tras la carga
+El pre-loader puede mantenerse como está.
+PERO las animaciones internas de la Sección 1 deben:
+
+• Cargarse en segundo plano
+• Esperar a que el usuario ya esté viendo la sección
+• No ejecutarse mientras la pantalla aún está en carga
+
+El objetivo es que el usuario vea las animaciones, no que ocurran fuera de pantalla.
+
+🧱 SECCIÓN 2 — COMPONENTES DEL MODELO (REEMPLAZO TOTAL)
+🎯 Objetivo
+
+Eliminar el enfoque filosófico y convertir la sección en una experiencia técnica e interactiva centrada en el producto.
+
+❌ Eliminar completamente:
+
+• Todos los textos actuales
+• Frases motivacionales
+• Composición tipográfica existente
+
+✅ Nuevo contenido de la sección
+
+1️⃣ Título de sección
+Agregar el título:
+
+Componentes del último modelo
+
+Estilo:
+• Moderno
+• Minimalista
+• Color claro sobre fondo oscuro
+• Jerarquía clara
+
+2️⃣ Video principal interactivo
+Insertar el video proporcionado en los archivos del proyecto.
+
+Ubicación:
+• Lado izquierdo de la sección
+
+Funcionamiento:
+• A medida que el usuario hace scroll, el video avanza progresivamente
+• El scroll controla el progreso del video
+• El video muestra la zapatilla abriéndose por capas hasta revelar todos sus componentes internos
+
+3️⃣ Comportamiento sticky (clave)
+El video debe permanecer fijo en pantalla mientras se reproduce.
+
+La sección NO debe cambiar hasta que:
+• El video termine completamente
+• La zapatilla quede totalmente abierta mostrando todas sus partes
+
+Recién después de eso, el scroll permite avanzar a la siguiente sección.
+
+4️⃣ Señalización de componentes (post-video)
+Cuando el video finaliza:
+
+• Aparecen líneas indicadoras señalando cada parte del calzado
+• Cada indicador incluye:
+— Nombre del componente
+— Breve descripción técnica
+
+Estilo visual:
+• Líneas finas
+• Aparición progresiva
+• Diseño tecnológico/minimalista
+
+5️⃣ Fondo de sección
+• Degradado rojo sutil de izquierda a derecha
+• Desenfoque suave
+• Fondo oscuro dominante
+• Estética tecnológica y premium
