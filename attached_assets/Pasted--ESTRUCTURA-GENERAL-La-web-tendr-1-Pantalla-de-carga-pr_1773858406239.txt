@@ -1,0 +1,150 @@
+🧩 ESTRUCTURA GENERAL
+
+La web tendrá:
+
+1️⃣ Pantalla de carga (pre-loader)
+2️⃣ Cuatro secciones principales con diseño diferencial
+3️⃣ Transiciones suaves y cinematográficas entre secciones
+4️⃣ Animaciones modernas y elegantes
+5️⃣ Estética premium inspirada en campañas publicitarias deportivas de alto nivel
+
+⏳ PANTALLA DE CARGA (PRE-LOADER)
+
+• Fondo negro absoluto
+• Logo blanco centrado
+• Aparición suave con animación de opacidad
+• Sensación minimalista y poderosa
+• Duración corta (2–3 segundos máximo)
+
+Debe generar expectativa y percepción de marca sólida.
+
+🧱 SECCIONES DE LA LANDING
+1️⃣ HERO — IMPACTO VISUAL ÉPICO
+Objetivo:
+
+Generar impacto inmediato y posicionar la marca como poderosa y aspiracional.
+
+Contenido:
+
+• Fondo oscuro con degradados sutiles
+• Gran silueta del logo de Nike en segundo plano (muy grande y con baja opacidad)
+• Zapatilla destacada en el centro con efecto 3D o flotante
+• Pequeños elementos gráficos dinámicos que sugieran movimiento y energía
+• Título potente y minimalista
+• Subtítulo corto aspiracional
+• Botón de llamada a la acción elegante
+
+Diseño visual:
+
+• Estética cinematográfica
+• Iluminación dramática sobre el producto
+• Colores contrastantes (negro + acentos vibrantes)
+• Sombras suaves y profundidad
+• Animaciones de entrada suaves
+• Sensación futurista y premium
+
+2️⃣ FILOSOFÍA DE MARCA — MENTALIDAD GANADORA
+Objetivo:
+
+Conectar emocionalmente con el usuario.
+
+Contenido:
+
+• Frase poderosa como protagonista
+• Breve texto sobre disciplina, ambición y superación
+• Composición visual centrada en tipografía fuerte
+• Elementos visuales sutiles que refuercen energía y movimiento
+
+Diseño visual:
+
+• Sección minimalista y elegante
+• Mucho espacio en blanco/oscuro
+• Tipografía grande, fuerte y moderna
+• Animaciones sutiles de aparición al hacer scroll
+• Sensación de marca segura y consolidada
+
+Debe sentirse como un manifiesto de marca.
+
+3️⃣ CATÁLOGO PREMIUM DE PRODUCTOS DESTACADOS
+Objetivo:
+
+Exhibir productos como piezas de alto valor y diseño exclusivo.
+
+Contenido:
+
+• Galería de championes destacados
+• Tarjetas de producto modernas
+• Visualización atractiva de colores disponibles
+• Precio visible con diseño elegante
+• Botones de acción minimalistas
+• Posible slider interactivo
+
+Diseño visual:
+
+• Fondo oscuro o degradados sofisticados
+• Iluminación tipo estudio profesional
+• Efectos hover suaves
+• Micro-interacciones modernas
+• Sensación de producto tecnológico y exclusivo
+• Composición limpia y premium
+
+Los productos deben sentirse como objetos de deseo.
+
+4️⃣ EXPERIENCIA INMERSIVA INTERACTIVA
+Objetivo:
+
+Cerrar la experiencia dejando una impresión memorable e innovadora.
+
+Contenido:
+
+• Sección altamente visual e interactiva
+• Animaciones ligadas al movimiento del cursor o scroll
+• Efectos de partículas, líneas dinámicas o energía en movimiento
+• Mensaje motivacional final
+• Llamado a la acción potente
+
+Diseño visual:
+
+• Experiencia envolvente tipo presentación de marca global
+• Estética futurista y tecnológica
+• Transiciones fluidas
+• Capas visuales con profundidad
+• Sensación de innovación y rendimiento extremo
+
+Debe sentirse como entrar en el universo de una marca deportiva de élite.
+
+🎨 ESTILO VISUAL DE REFERENCIA
+
+El desarrollador debe tomar como inspiración directa las imágenes proporcionadas en la carpeta del proyecto.
+
+Esas referencias muestran:
+
+• Diseño premium
+• Composición moderna
+• Uso fuerte de degradados
+• Iluminación dramática del producto
+• Estética tecnológica
+• Colores vibrantes sobre fondos oscuros
+• Presentación tipo publicidad de marca global
+
+La landing debe mantener ese mismo nivel de calidad visual.
+
+✨ DIRECTRICES DE DISEÑO
+
+• Minimalismo premium
+• Espacios amplios
+• Tipografía moderna y fuerte
+• Animaciones suaves y profesionales
+• Micro-interacciones elegantes
+• Sensación cinematográfica
+• Nada recargado ni saturado
+• Experiencia fluida y dinámica
+
+🎯 OBJETIVO FINAL DE EXPERIENCIA
+
+El usuario debe sentir:
+
+Al entrar → Impacto
+Al navegar → Inspiración
+Al explorar productos → Deseo
+Al finalizar → Motivación para actuar
