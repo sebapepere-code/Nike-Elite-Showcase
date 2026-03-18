@@ -170,7 +170,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
 export function Catalog() {
   return (
-    <section id="collections" className="w-full bg-background py-28 md:py-36">
+    <section id="kids" className="w-full bg-background py-28 md:py-36">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-16 gap-4">

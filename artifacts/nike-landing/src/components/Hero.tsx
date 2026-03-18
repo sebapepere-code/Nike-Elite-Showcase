@@ -14,7 +14,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section id="men" className="relative w-full h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Background Giant Swoosh */}
       <motion.div 
         style={{ y: yText }}

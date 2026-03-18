@@ -50,6 +50,9 @@ export function Immersive() {
         y: e.clientY - rect.top,
       };
 
+      // Cap particle count for performance on lower-end devices
+      if (particlesRef.current.length > 150) return;
+
       // Spawn particles on cursor movement
       for (let i = 0; i < 4; i++) {
         const angle = Math.random() * Math.PI * 2;

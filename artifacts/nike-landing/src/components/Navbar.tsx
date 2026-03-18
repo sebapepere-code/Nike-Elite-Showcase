@@ -44,13 +44,18 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {["Men", "Women", "Kids", "Collections"].map((item) => (
+          {[
+            { label: "Men", href: "#men" },
+            { label: "Women", href: "#women" },
+            { label: "Kids", href: "#kids" },
+            { label: "Collections", href: "#kids" },
+          ].map((item) => (
             <Link 
-              key={item} 
-              href={`#${item.toLowerCase()}`}
+              key={item.label} 
+              href={item.href}
               className="text-sm font-semibold tracking-widest uppercase text-white/80 hover:text-white relative group"
             >
-              {item}
+              {item.label}
               <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-primary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
