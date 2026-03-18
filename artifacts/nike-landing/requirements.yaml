@@ -1,10 +1,11 @@
 packages:
-  "framer-motion": "Required for high-quality cinematic scroll animations, levitating effects, and page transitions"
+  "framer-motion": "Cinematic scroll animations, levitation effects, cursor-reactive particle system, page transitions"
   "clsx": "Utility for conditionally joining classNames"
-  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+  "tailwind-merge": "Utility for merging Tailwind classes without style conflicts"
 
 images: []
 
 notes:
-  - "Since no real product images are available, the sneaker visuals are built using high-quality CSS gradients, SVG silhouettes, and drop-shadows to maintain the ultra-premium aesthetic."
-  - "The app uses a purely dark theme matching Nike's premium cinematic brand campaigns."
+  - "Product catalog uses actual attached reference images (Air Max Plus, React Infinity, Air Max 2017) imported via @assets alias."
+  - "Immersive section features a Canvas-based interactive particle system that spawns particles on cursor movement with connecting lines, plus scroll-driven swoosh energy lines."
+  - "Full dark theme matching Nike premium aesthetic — near-black backgrounds with vibrant orange-red (#FF4500) accent color."

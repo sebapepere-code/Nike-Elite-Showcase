@@ -1,7 +1,63 @@
 import { motion } from "framer-motion";
-import { ShoppingBag } from "lucide-react";
-import { useProducts, type Product } from "@/hooks/use-products";
+import { ShoppingBag, Plus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+
+// Import actual product reference images from attached assets
+import imgAirMaxPlus from "@assets/b22136a270ee439ec8f5cc7d3d1ecc85_1773858447624.jpg";
+import imgReactInfinity from "@assets/95ac64b89b90b4f32150101dc044fb59_1773858447625.jpg";
+import imgAirMaxRed from "@assets/e8975db57c7fca0596e560318c4a6f1e_1773858447624.jpg";
+
+interface Product {
+  id: string;
+  name: string;
+  tagline: string;
+  price: number;
+  colors: string[];
+  gradient: string;
+  image: string;
+  badge?: string;
+}
+
+const PRODUCTS: Product[] = [
+  {
+    id: "1",
+    name: "AIR MAX PLUS",
+    tagline: "Make the ground shake.",
+    price: 249.99,
+    colors: ["#FF4500", "#1a0a00", "#f5a623"],
+    gradient: "from-orange-900/60 to-black",
+    image: imgAirMaxPlus,
+    badge: "New Drop",
+  },
+  {
+    id: "2",
+    name: "REACT INFINITY",
+    tagline: "Keep running. Fearless.",
+    price: 250.00,
+    colors: ["#7c3aed", "#ec4899", "#ffffff"],
+    gradient: "from-violet-900/60 to-black",
+    image: imgReactInfinity,
+    badge: "Best Seller",
+  },
+  {
+    id: "3",
+    name: "AIR MAX 2017",
+    tagline: "Born for speed. Built to last.",
+    price: 189.99,
+    colors: ["#dc2626", "#111111", "#ffffff"],
+    gradient: "from-red-900/60 to-black",
+    image: imgAirMaxRed,
+  },
+  {
+    id: "4",
+    name: "PEGASUS TRAIL",
+    tagline: "Find your wings off-road.",
+    price: 199.99,
+    colors: ["#16a34a", "#052e16", "#000000"],
+    gradient: "from-emerald-900/60 to-black",
+    image: imgAirMaxPlus, // reuse with different gradient tint
+  },
+];
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const { toast } = useToast();
@@ -9,61 +65,100 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   const handleAdd = () => {
     toast({
       title: "Added to Bag",
-      description: `${product.name} is ready for checkout.`,
+      description: `${product.name} — $${product.price.toFixed(2)}`,
       duration: 3000,
     });
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-      className="group relative flex flex-col gap-6"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="group relative flex flex-col gap-5"
     >
-      {/* Image Area */}
+      {/* Image Card */}
       <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-card border border-white/5 cursor-pointer">
-        <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-40 group-hover:opacity-100 transition-opacity duration-500`} />
-        
-        {/* Mock Sneaker Visual */}
-        <div className="absolute inset-0 flex items-center justify-center p-8 transform group-hover:scale-110 group-hover:-rotate-6 transition-all duration-700 ease-out">
-           <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-2xl fill-white opacity-90">
-             <path d="M85.4,61.9c-2.4-1.3-5-2.2-7.8-2.6c-4.4-0.6-8.5-0.1-12.4,1.4c-2.3,0.9-4.5,2.1-6.5,3.6c-1.3,0.9-2.5,2-3.6,3.1c-1.1-1-2.3-2-3.6-2.9c-3.1-2.5-6.6-4.5-10.4-5.8c-2.8-1-5.7-1.6-8.7-1.7c-5.8-0.2-11.4,1.1-16.5,3.8c-2.9,1.5-5.5,3.4-7.8,5.7c-1.5,1.5-2.9,3.1-4,4.9c-1,1.6-1.8,3.4-2.4,5.2c-0.5,1.7-0.8,3.5-0.9,5.3c0,0.8,0,1.6,0.1,2.3c0.2,2.8,1.2,5.4,2.8,7.6c1.6,2.2,3.9,3.9,6.5,4.9c2.4,0.9,5,1.3,7.6,1.2c5-0.3,9.7-2.1,13.7-5c2.9-2.1,5.4-4.8,7.3-7.9c1.4-2.3,2.5-4.8,3.2-7.5c0.6-2.3,1-4.7,1-7.1v-0.7c0.2-1.9,0.7-3.7,1.4-5.4c0.8-1.9,1.8-3.7,3-5.3c1.3-1.6,2.8-3.1,4.4-4.4c2.2-1.7,4.7-3.1,7.4-4c2.5-0.9,5.2-1.4,7.9-1.5c4-0.1,7.9,0.7,11.5,2.3c3,1.3,5.7,3.1,8,5.3c1.7,1.7,3.2,3.6,4.3,5.7c0.9,1.8,1.6,3.8,2,5.8c0.4,2,0.5,4.1,0.4,6.2c-0.2,3.3-1.1,6.5-2.6,9.4c-1.6,3.1-3.8,5.8-6.5,8c-3.1,2.5-6.7,4.3-10.6,5.3c-2.7,0.7-5.5,1-8.3,0.9l-23.7,21.5l1.6-11.2c8.8-1.5,16.8-5.8,22.8-12.3c4.7-5.1,7.9-11.5,9-18.4C88.6,71.2,87.6,66.2,85.4,61.9z" />
-           </svg>
-        </div>
+        {/* Gradient overlay */}
+        <div
+          className={`absolute inset-0 bg-gradient-to-b ${product.gradient} opacity-50 group-hover:opacity-80 transition-opacity duration-500 z-10`}
+        />
 
-        {/* Hover overlay content */}
-        <div className="absolute top-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="bg-black/50 backdrop-blur-md p-2 rounded-full">
-            <ShoppingBag size={20} />
+        {/* Actual product image */}
+        <img
+          src={product.image}
+          alt={product.name}
+          className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 group-hover:-rotate-3 transition-all duration-700 ease-out"
+          style={{
+            filter:
+              index === 3
+                ? "hue-rotate(120deg) saturate(0.9)"
+                : "none",
+          }}
+        />
+
+        {/* Badge */}
+        {product.badge && (
+          <div className="absolute top-4 left-4 z-20 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm">
+            {product.badge}
+          </div>
+        )}
+
+        {/* Hover quick-add */}
+        <motion.div
+          className="absolute inset-x-4 bottom-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          initial={false}
+        >
+          <button
+            onClick={handleAdd}
+            className="w-full flex items-center justify-center gap-2 bg-white text-black font-bold text-xs uppercase tracking-widest py-3 rounded-sm hover:bg-primary hover:text-white transition-colors duration-200"
+          >
+            <Plus size={14} />
+            Quick Add
+          </button>
+        </motion.div>
+
+        {/* Bag icon top-right */}
+        <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="bg-black/60 backdrop-blur-md p-2 rounded-full">
+            <ShoppingBag size={18} className="text-white" />
           </div>
         </div>
       </div>
 
-      {/* Info Area */}
+      {/* Product Info */}
       <div className="flex flex-col gap-2 px-1">
         <div className="flex justify-between items-start">
-          <h3 className="font-display text-3xl tracking-wide">{product.name}</h3>
-          <span className="font-sans font-semibold text-lg">${product.price}</span>
+          <h3 className="font-display text-2xl md:text-3xl tracking-wide leading-none">
+            {product.name}
+          </h3>
+          <span className="font-sans font-bold text-base text-white">
+            ${product.price.toFixed(2)}
+          </span>
         </div>
-        
-        <p className="text-white/50 text-sm font-sans">{product.tagline}</p>
-        
-        <div className="flex items-center justify-between mt-4">
-          <div className="flex gap-2">
+
+        <p className="text-white/50 text-sm font-sans leading-snug">
+          {product.tagline}
+        </p>
+
+        <div className="flex items-center justify-between mt-3">
+          {/* Color swatches */}
+          <div className="flex gap-2 items-center">
             {product.colors.map((color, i) => (
-              <div 
-                key={i} 
-                className="w-4 h-4 rounded-full border border-white/20"
+              <button
+                key={i}
+                className="w-4 h-4 rounded-full border border-white/20 hover:scale-125 transition-transform duration-200 hover:border-white/60"
                 style={{ backgroundColor: color }}
+                title={color}
               />
             ))}
           </div>
-          
-          <button 
+
+          {/* Add to bag button */}
+          <button
             onClick={handleAdd}
-            className="text-xs font-bold uppercase tracking-widest border border-white/30 px-4 py-2 rounded hover:bg-white hover:text-black transition-colors duration-300"
+            className="text-[11px] font-bold uppercase tracking-widest border border-white/30 px-4 py-2 rounded hover:bg-white hover:text-black transition-colors duration-300"
           >
             Add to Bag
           </button>
@@ -74,46 +169,48 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 }
 
 export function Catalog() {
-  const { data: products, isLoading } = useProducts();
-
   return (
-    <section id="collections" className="w-full bg-background py-32">
+    <section id="collections" className="w-full bg-background py-28 md:py-36">
       <div className="container mx-auto px-6">
-        <div className="flex justify-between items-end mb-16">
-          <motion.h2 
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-16 gap-4">
+          <motion.h2
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
             className="font-display text-6xl md:text-8xl leading-none"
           >
-            NEW <br/><span className="text-primary">ARRIVALS</span>
+            NEW
+            <br />
+            <span className="text-primary">ARRIVALS</span>
           </motion.h2>
-          
-          <motion.button 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="hidden md:block font-sans font-semibold text-sm uppercase tracking-widest border-b border-white hover:text-primary hover:border-primary transition-colors pb-1"
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="flex flex-col gap-2 md:text-right"
           >
-            View All
-          </motion.button>
+            <p className="text-white/50 font-sans text-sm max-w-xs">
+              Exclusive drops. Premium craftsmanship. Performance redefined.
+            </p>
+            <button className="hidden md:inline-block font-sans font-semibold text-sm uppercase tracking-widest border-b border-white hover:text-primary hover:border-primary transition-colors pb-1 self-end">
+              View All Styles →
+            </button>
+          </motion.div>
         </div>
 
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="aspect-[4/5] bg-card animate-pulse rounded-xl" />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
-            {products?.map((product, index) => (
-              <ProductCard key={product.id} product={product} index={index} />
-            ))}
-          </div>
-        )}
-        
-        <div className="mt-16 flex justify-center md:hidden">
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14">
+          {PRODUCTS.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
+          ))}
+        </div>
+
+        {/* Mobile "View All" */}
+        <div className="mt-14 flex justify-center md:hidden">
           <button className="font-sans font-semibold text-sm uppercase tracking-widest border border-white px-8 py-3 rounded-sm hover:bg-white hover:text-black transition-colors">
             View All Collections
           </button>
